@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teorias da Comunicação — Guia de Estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --card: #222;
+    --border: rgba(255,255,255,0.08);
+    --gold: #C9A84C;
+    --gold-dim: rgba(201,168,76,0.1);
+    --text: #E8E6DF;
+    --muted: #888;
+    --green: #4A9B6F;
+    --blue: #4A7FC1;
+    --red: #C05050;
+    --purple: #8B6EC1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; font-weight: 300; line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,15,15,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 2rem;
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    align-items: center;
+  }
+  .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-right: 1rem; }
+  nav a { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  nav a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { padding: 5rem 2rem 3rem; max-width: 900px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 300; line-height: 1.1; margin-bottom: 1rem; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub { font-size: 0.8rem; color: var(--muted); max-width: 560px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; padding: 1rem 2rem; max-width: 900px; margin: 0 auto; flex-wrap: wrap; }
+  .tab-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; padding: 7px 16px; cursor: pointer; transition: all 0.2s; }
+  .tab-btn.active, .tab-btn:hover { background: var(--gold-dim); border-color: rgba(201,168,76,0.3); color: var(--gold); }
+
+  /* CONTENT */
+  .tab-content { display: none; max-width: 900px; margin: 0 auto; padding: 2rem; }
+  .tab-content.active { display: block; }
+
+  /* SECTION */
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 300; margin-bottom: 0.5rem; }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-lbl { font-size: 0.58rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; display: block; }
+  .gold-rule { width: 32px; height: 1px; background: var(--gold); margin: 1rem 0 2rem; }
+
+  /* CARDS */
+  .card { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 12px; border-radius: 2px; }
+  .card-title { font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+  .card-body { font-size: 0.78rem; color: #BBBAB4; line-height: 1.8; }
+  .card-body p { margin-bottom: 0.5rem; }
+
+  .teoric-card { border-left: 3px solid var(--gold); padding-left: 1.5rem; margin-bottom: 2rem; }
+  .teoric-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--text); }
+  .teoric-tag { display: inline-block; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin: 4px 4px 12px 0; }
+  .tag-blue { background: rgba(74,127,193,0.12); color: var(--blue); }
+  .tag-green { background: rgba(74,155,111,0.12); color: var(--green); }
+  .tag-purple { background: rgba(139,110,193,0.12); color: var(--purple); }
+  .tag-gold { background: var(--gold-dim); color: var(--gold); }
+
+  /* CONCEPT GRID */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 1.5rem 0; }
+  .concept-box { background: var(--card); border: 1px solid var(--border); padding: 1.2rem; }
+  .concept-icon { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .concept-title { font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+  .concept-text { font-size: 0.72rem; color: #BBBAB4; line-height: 1.7; }
+
+  /* COMPARISON TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.75rem; }
+  .comp-table th { text-align: left; padding: 0.8rem 1rem; font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--border); font-weight: 400; }
+  .comp-table td { padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.04); color: #BBBAB4; vertical-align: top; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table td:first-child { color: var(--text); font-weight: 400; }
+
+  /* HIGHLIGHT */
+  .highlight { border-left: 2px solid var(--gold); padding: 1rem 1.5rem; background: var(--gold-dim); margin: 1.5rem 0; }
+  .highlight p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; font-style: italic; line-height: 1.5; }
+
+  /* LASSWELL MODEL */
+  .lasswell { display: flex; gap: 0; margin: 1.5rem 0; flex-wrap: wrap; }
+  .lasswell-step { flex: 1; min-width: 100px; background: var(--card); border: 1px solid var(--border); padding: 1rem 0.8rem; text-align: center; position: relative; }
+  .lasswell-step + .lasswell-step { border-left: none; }
+  .lasswell-q { font-size: 0.65rem; font-weight: 500; color: var(--gold); margin-bottom: 4px; }
+  .lasswell-a { font-size: 0.62rem; color: var(--muted); line-height: 1.5; }
+  .lasswell-modern { font-size: 0.58rem; color: var(--blue); margin-top: 6px; }
+
+  /* JAKOBSON */
+  .jakobson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 1.5rem 0; }
+  .jak-box { background: var(--card); border: 1px solid var(--border); padding: 1rem; text-align: center; }
+  .jak-element { font-size: 0.7rem; font-weight: 500; margin-bottom: 4px; }
+  .jak-function { font-size: 0.62rem; color: var(--gold); margin-bottom: 6px; }
+  .jak-desc { font-size: 0.62rem; color: var(--muted); line-height: 1.5; }
+
+  /* TIMELINE */
+  .timeline { margin: 1.5rem 0; }
+  .tl-item { display: flex; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .tl-year { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); min-width: 80px; font-weight: 300; }
+  .tl-content-title { font-size: 0.78rem; font-weight: 500; margin-bottom: 3px; }
+  .tl-content-text { font-size: 0.72rem; color: #BBBAB4; line-height: 1.6; }
+
+  /* QUESTIONS */
+  .question-item { background: var(--surface); border: 1px solid var(--border); margin-bottom: 10px; border-radius: 2px; overflow: hidden; }
+  .question-header { padding: 1rem 1.2rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .question-text { font-size: 0.78rem; font-weight: 400; }
+  .question-num { font-size: 0.58rem; letter-spacing: 0.2em; color: var(--gold); margin-right: 0.8rem; }
+  .question-arrow { color: var(--muted); font-size: 0.7rem; transition: transform 0.2s; }
+  .question-answer { display: none; padding: 0 1.2rem 1rem; border-top: 1px solid var(--border); }
+  .question-answer p { font-size: 0.75rem; color: #BBBAB4; line-height: 1.8; margin-top: 0.8rem; }
+  .question-item.open .question-arrow { transform: rotate(180deg); }
+  .question-item.open .question-answer { display: block; }
+  .difficulty { font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; margin-left: 8px; }
+  .diff-easy { background: rgba(74,155,111,0.15); color: var(--green); }
+  .diff-med { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .diff-hard { background: rgba(192,80,80,0.15); color: var(--red); }
+
+  /* FLASHCARDS */
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .fc { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 1.2rem; cursor: pointer; min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; position: relative; }
+  .fc:hover { border-color: rgba(201,168,76,0.3); }
+  .fc-front { display: block; }
+  .fc-back { display: none; }
+  .fc.flipped .fc-front { display: none; }
+  .fc.flipped .fc-back { display: block; }
+  .fc-category { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .fc-question { font-size: 0.78rem; font-weight: 400; line-height: 1.6; color: var(--text); }
+  .fc-answer { font-size: 0.75rem; color: #BBBAB4; line-height: 1.7; }
+  .fc-hint { font-size: 0.58rem; color: var(--muted); margin-top: 0.8rem; }
+  .fc-flip-hint { font-size: 0.58rem; color: var(--muted); text-align: right; margin-top: 0.8rem; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0.8rem 1rem; }
+    .tabs { padding: 1rem; }
+    .tab-content { padding: 1.5rem 1rem; }
+    .lasswell { flex-direction: column; }
+    .jakobson-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 3rem 1rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Teorias da Comunicação</span>
+  <a href="#" onclick="showTab('resumo')">Resumo</a>
+  <a href="#" onclick="showTab('teoricos')">Teóricos</a>
+  <a href="#" onclick="showTab('conceitos')">Conceitos</a>
+  <a href="#" onclick="showTab('questoes')">Questões</a>
+  <a href="#" onclick="showTab('flashcards')">Flashcards</a>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Teoria da Comunicação · 7º Semestre · UNIGRAN</p>
+  <h1>Pesquisas em Comunicação:<br><em>Communication Research</em></h1>
+  <p class="hero-sub">Das propagandas de guerra aos algoritmos do Instagram — a ciência por trás de toda mensagem.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('resumo', this)">Resumo Geral</button>
+  <button class="tab-btn" onclick="showTab('teoricos', this)">Teóricos</button>
+  <button class="tab-btn" onclick="showTab('conceitos', this)">Conceitos-Chave</button>
+  <button class="tab-btn" onclick="showTab('questoes', this)">Questões</button>
+  <button class="tab-btn" onclick="showTab('flashcards', this)">Flashcards</button>
+</div>
+
+<!-- TAB: RESUMO -->
+<div id="tab-resumo" class="tab-content active">
+  <span class="section-lbl">Visão geral</span>
+  <h2 class="section-title">O que é a <em>Communication Research?</em></h2>
+  <div class="gold-rule"></div>
+
+  <div class="card">
+    <div class="card-body">
+      <p>A <strong style="color:var(--text)">Communication Research</strong> (Pesquisa em Comunicação) é o campo científico que transformou a comunicação de uma reflexão filosófica em uma disciplina estruturada com métodos próprios. Surgiu nos EUA entre 1920–1940, impulsionada pelas Grandes Guerras e pela explosão do rádio e do cinema.</p>
+      <p>A pergunta central que motivou toda a pesquisa: <strong style="color:var(--gold)">"Qual é o verdadeiro poder da mídia sobre as pessoas?"</strong></p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p>"Antes, a comunicação era apenas filosofia. Com as guerras e a mídia de massa, tornou-se uma ciência estratégica com financiamento, método e aplicação prática."</p>
+  </div>
+
+  <!-- TIMELINE -->
+  <span class="section-lbl" style="margin-top:2rem;">Linha do tempo</span>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">Antes</div>
+      <div>
+        <div class="tl-content-title">Comunicação como Fenômeno Cultural</div>
+        <div class="tl-content-text">A comunicação era apenas reflexão filosófica, sem método científico.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1920–40</div>
+      <div>
+        <div class="tl-content-title">Nascimento da Communication Research</div>
+        <div class="tl-content-text">EUA: governos e empresas precisam persuadir populações e medir o impacto de mensagens. A comunicação vira instrumento estratégico.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1940s</div>
+      <div>
+        <div class="tl-content-title">Lasswell, Lazarsfeld e Jakobson</div>
+        <div class="tl-content-text">Os três principais teóricos consolidam os modelos que ainda estruturam a publicidade contemporânea.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Hoje</div>
+      <div>
+        <div class="tl-content-title">Analytics, IA e Algoritmos</div>
+        <div class="tl-content-text">O legado vive no Big Data, marketing de influência, testes A/B e no surgimento da IA como "quinto poder".</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DNA DA PESQUISA -->
+  <span class="section-lbl" style="margin-top:2rem;">Os 3 pilares da pesquisa clássica</span>
+  <div class="concept-grid">
+    <div class="concept-box">
+      <div class="concept-icon">Pilar 1</div>
+      <div class="concept-title">Positivismo & Empirismo</div>
+      <div class="concept-text">Tudo deve ser medido, quantificado e testado. Questionários, experimentos, estatísticas. Base filosófica que separa crença de fato científico.</div>
+    </div>
+    <div class="concept-box">
+      <div class="concept-icon">Pilar 2</div>
+      <div class="concept-title">Foco nos Efeitos</div>
+      <div class="concept-text">O grande problema teórico: medir o impacto exato da comunicação de massa no público. Como a mídia molda a opinião?</div>
+    </div>
+    <div class="concept-box">
+      <div class="concept-icon">Pilar 3</div>
+      <div class="concept-title">Comunicação Funcional</div>
+      <div class="concept-text">A mídia como engrenagem de um sistema social maior: serve para informar, integrar e manter a ordem social.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: TEÓRICOS -->
+<div id="tab-teoricos" class="tab-content">
+  <span class="section-lbl">Os principais teóricos</span>
+  <h2 class="section-title">Quem construiu<br><em>a teoria?</em></h2>
+  <div class="gold-rule"></div>
+
+  <!-- LASSWELL -->
+  <div class="teoric-card">
+    <div class="teoric-name">Harold Lasswell</div>
+    <span class="teoric-tag tag-blue">Foco Sociológico</span>
+    <span class="teoric-tag tag-gold">Modelo Linear</span>
+    <span class="teoric-tag tag-gold">Processo Estratégico</span>
+    <div class="card-body">
+      <p>Considerado o "arquiteto da estratégia". Fundador da psicologia política, profundamente influenciado pela propaganda de guerra. Enxerga a comunicação como um processo linear, instrumental e orientado para resultados.</p>
+      <p><strong style="color:var(--text)">Contribuição principal:</strong> O Modelo Linear de Comunicação, sintetizado na pergunta clássica:</p>
+    </div>
+
+    <div class="lasswell">
+      <div class="lasswell-step">
+        <div class="lasswell-q">Quem?</div>
+        <div class="lasswell-a">Emissor</div>
+        <div class="lasswell-modern">→ Marca / Influenciador</div>
+      </div>
+      <div class="lasswell-step">
+        <div class="lasswell-q">Diz o quê?</div>
+        <div class="lasswell-a">Mensagem</div>
+        <div class="lasswell-modern">→ Proposta de valor</div>
+      </div>
+      <div class="lasswell-step">
+        <div class="lasswell-q">Por qual meio?</div>
+        <div class="lasswell-a">Canal</div>
+        <div class="lasswell-modern">→ Instagram / TikTok</div>
+      </div>
+      <div class="lasswell-step">
+        <div class="lasswell-q">A quem?</div>
+        <div class="lasswell-a">Receptor</div>
+        <div class="lasswell-modern">→ Público-alvo</div>
+      </div>
+      <div class="lasswell-step">
+        <div class="lasswell-q">Com que efeito?</div>
+        <div class="lasswell-a">Impacto</div>
+        <div class="lasswell-modern">→ CTR / Conversão</div>
+      </div>
+    </div>
+
+    <div class="card-body" style="margin-top:1rem;">
+      <p><strong style="color:var(--text)">Legado:</strong> Esse modelo estrutura praticamente todo briefing publicitário moderno. Cada campanha responde exatamente às 5 perguntas de Lasswell.</p>
+    </div>
+  </div>
+
+  <!-- LAZARSFELD -->
+  <div class="teoric-card">
+    <div class="teoric-name">Paul Lazarsfeld</div>
+    <span class="teoric-tag tag-green">Efeitos Limitados</span>
+    <span class="teoric-tag tag-green">Two-step Flow</span>
+    <span class="teoric-tag tag-gold">Sociologia Empírica</span>
+    <div class="card-body">
+      <p>Fundador da moderna sociologia empírica. Rompeu com a Teoria Hipodérmica (ideia de que a mídia "hipnotiza" as massas) ao demonstrar empiricamente que os efeitos da mídia são <strong style="color:var(--text)">condicionados por fatores sociais</strong>.</p>
+      <p><strong style="color:var(--text)">Estudo famoso:</strong> "The People's Choice" (1944) — pesquisa eleitoral que provou que a decisão de voto era mais influenciada por líderes de opinião do que pela mídia direta.</p>
+    </div>
+
+    <div class="concept-grid" style="margin-top:1rem;">
+      <div class="concept-box">
+        <div class="concept-icon">Teoria</div>
+        <div class="concept-title">Efeitos Limitados</div>
+        <div class="concept-text">A mídia não "hipnotiza". Seus efeitos são condicionados por crenças prévias e contextos sociais. Ela reforça — não converte.</div>
+      </div>
+      <div class="concept-box">
+        <div class="concept-icon">Modelo</div>
+        <div class="concept-title">Two-step Flow</div>
+        <div class="concept-text">A informação vai da mídia → Líderes de Opinião → Grupos Sociais. Nunca atinge a massa diretamente.</div>
+      </div>
+      <div class="concept-box">
+        <div class="concept-icon">Conceito</div>
+        <div class="concept-title">Exposição Seletiva</div>
+        <div class="concept-text">As pessoas buscam mensagens que confirmam suas crenças. Antecipou a lógica das bolhas algorítmicas de hoje.</div>
+      </div>
+    </div>
+
+    <div class="card-body" style="margin-top:1rem;">
+      <p><strong style="color:var(--text)">Legado:</strong> Marketing de influência, microsegmentação e bolhas digitais são aplicações diretas de Lazarsfeld no século XXI.</p>
+    </div>
+  </div>
+
+  <!-- JAKOBSON -->
+  <div class="teoric-card">
+    <div class="teoric-name">Roman Jakobson</div>
+    <span class="teoric-tag tag-purple">Estruturalismo</span>
+    <span class="teoric-tag tag-purple">Linguística</span>
+    <span class="teoric-tag tag-gold">Funções da Linguagem</span>
+    <div class="card-body">
+      <p>Vem da área de Letras/Linguística — não é sociólogo. Foca na estrutura interna do ato comunicativo, não nos seus efeitos sociais. Define 6 elementos do ato de comunicação, cada um associado a uma função da linguagem.</p>
+    </div>
+
+    <div class="jakobson-grid">
+      <div class="jak-box">
+        <div class="jak-element">Emissor</div>
+        <div class="jak-function">Função Emotiva</div>
+        <div class="jak-desc">Expressa a identidade e emoção de quem fala. Tom de voz da marca.</div>
+      </div>
+      <div class="jak-box" style="border-color: rgba(201,168,76,0.3);">
+        <div class="jak-element">Mensagem</div>
+        <div class="jak-function">Função Poética</div>
+        <div class="jak-desc">Foco na forma e estética da mensagem. Design, slogan, ritmo do texto.</div>
+      </div>
+      <div class="jak-box">
+        <div class="jak-element">Receptor</div>
+        <div class="jak-function">Função Conativa</div>
+        <div class="jak-desc">Direciona o receptor para uma ação. CTAs: "Compre agora", "Clique aqui".</div>
+      </div>
+      <div class="jak-box">
+        <div class="jak-element">Contexto</div>
+        <div class="jak-function">Função Referencial</div>
+        <div class="jak-desc">Fala sobre o mundo exterior. Informação objetiva e factual.</div>
+      </div>
+      <div class="jak-box">
+        <div class="jak-element">Canal</div>
+        <div class="jak-function">Função Fática</div>
+        <div class="jak-desc">Mantém o canal aberto. Notificações push, stories, DMs.</div>
+      </div>
+      <div class="jak-box">
+        <div class="jak-element">Código</div>
+        <div class="jak-function">Função Metalinguística</div>
+        <div class="jak-desc">Fala sobre a própria linguagem. "O que significa esse termo?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARATIVO -->
+  <span class="section-lbl" style="margin-top:2rem;">Lasswell vs. Jakobson</span>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Dimensão</th><th>Harold Lasswell</th><th>Roman Jakobson</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Foco principal</td><td>Eficácia e impacto social (Efeitos)</td><td>Estrutura interna do ato comunicativo</td></tr>
+      <tr><td>Perspectiva</td><td>Sociológica e Estratégica</td><td>Estruturalista e Linguística</td></tr>
+      <tr><td>Pergunta-chave</td><td>"Qual é o efeito da mensagem?"</td><td>"Qual dimensão da linguagem é ativada?"</td></tr>
+      <tr><td>Aplicação hoje</td><td>Briefing, planejamento de campanha</td><td>Construção criativa da peça publicitária</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TAB: CONCEITOS -->
+<div id="tab-conceitos" class="tab-content">
+  <span class="section-lbl">Conceitos fundamentais</span>
+  <h2 class="section-title">O que você <em>precisa saber.</em></h2>
+  <div class="gold-rule"></div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">Teoria Hipodérmica (o ponto de partida)</div>
+    <div class="card-body">
+      <p>A teoria que todos os outros teóricos vieram refutar. Defendia que a mídia tinha poder direto e imediato sobre as massas — como uma "injeção" que produzia efeito automático. Foi dominante durante as guerras e justificou o medo da propaganda.</p>
+      <p><strong style="color:var(--text)">Quem derrubou?</strong> Lazarsfeld, com pesquisa empírica.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">Two-step Flow → Multi-step Flow</div>
+    <div class="card-body">
+      <p><strong style="color:var(--text)">Two-step (Lazarsfeld, 1940s):</strong> Mídia → Líderes de Opinião → Grupos Sociais. Processo gradual, linear, mediado por autoridades locais (jornalistas, cientistas).</p>
+      <p><strong style="color:var(--text)">Multi-step (era digital):</strong> Qualquer pessoa com capital simbólico pode ser líder de opinião. O fluxo é em rede, fragmentado e instantâneo. Algoritmos entram como mediadores invisíveis.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">Quarto Poder → Quinto Poder</div>
+    <div class="card-body">
+      <p><strong style="color:var(--text)">Quarto Poder (imprensa):</strong> Vigilância editorial. Poder visível, passível de fiscalização. Molda opinião através de narrativas.</p>
+      <p><strong style="color:var(--text)">Quinto Poder (algoritmos/IA):</strong> Poder infraestrutural e epistêmico. Invisível. Não apenas conta histórias — define o que é percebido como verdade. Seleciona, filtra e amplifica sem transparência.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">Poder Epistêmico</div>
+    <div class="card-body">
+      <p>O poder de definir o que é percebido como conhecimento válido e verdade. Quando os algoritmos selecionam o que cada pessoa vê, eles exercem poder epistêmico — moldam a realidade percebida de forma invisível e massiva.</p>
+    </div>
+  </div>
+
+  <!-- COMPARATIVO TWO vs MULTI -->
+  <span class="section-lbl" style="margin-top:2rem;">Two-step vs. Multi-step</span>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Característica</th><th>Two-step Flow (1940s)</th><th>Multi-step Flow (Digital)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Contexto</td><td>Rádio e imprensa tradicional</td><td>Redes sociais e internet</td></tr>
+      <tr><td>Mediadores</td><td>Líderes locais, jornalistas, autoridades</td><td>Influenciadores, algoritmos, perfis anônimos</td></tr>
+      <tr><td>Estrutura</td><td>Linear, socialmente filtrada em 2 etapas</td><td>Em rede, fragmentada e automatizada</td></tr>
+      <tr><td>Velocidade</td><td>Processo gradual de discussão comunitária</td><td>Reações e redistribuição instantâneas</td></tr>
+      <tr><td>Poder</td><td>Quarto Poder (imprensa/vigilância)</td><td>Quinto Poder (algorítmico/infraestrutural)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TAB: QUESTÕES -->
+<div id="tab-questoes" class="tab-content">
+  <span class="section-lbl">Questões de prova</span>
+  <h2 class="section-title">Teste seu <em>conhecimento.</em></h2>
+  <div class="gold-rule"></div>
+  <p style="font-size:0.72rem; color:var(--muted); margin-bottom:1.5rem;">Clique em cada questão para ver a resposta.</p>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">01</span><span class="question-text">O que é a Communication Research e qual o contexto histórico do seu surgimento?</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-easy">Fácil</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p>A Communication Research é o campo científico estruturado que transforma a comunicação de reflexão filosófica em disciplina empírica com métodos próprios. Surgiu nos EUA entre 1920–1940, impulsionada pelas Grandes Guerras — governos e empresas precisavam persuadir populações e medir o impacto de mensagens. Seus três pilares são: positivismo/empirismo (medir e quantificar), foco nos efeitos (impacto da mídia) e comunicação funcional (mídia como engrenagem social).</p>
+    </div>
+  </div>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">02</span><span class="question-text">Explique o modelo de Lasswell e sua aplicação na publicidade contemporânea.</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-easy">Fácil</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p>Lasswell propôs o Modelo Linear de Comunicação com 5 variáveis: Quem (emissor) → Diz o quê (mensagem) → Por qual meio (canal) → A quem (receptor) → Com que efeito (impacto). Esse modelo estrutura todo briefing publicitário moderno: o emissor é a marca ou influenciador, a mensagem é a proposta de valor, o canal é Instagram/TikTok, o receptor é o público-alvo segmentado e o efeito é medido por métricas como CTR, conversão e awareness. Lasswell transformou a comunicação em instrumento de gestão social estratégica.</p>
+    </div>
+  </div>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">03</span><span class="question-text">O que é a Teoria dos Efeitos Limitados de Lazarsfeld? Como ela rompe com a Teoria Hipodérmica?</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-med">Médio</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p>A Teoria Hipodérmica defendia que a mídia tinha efeito direto e automático sobre as massas, como uma "injeção". Lazarsfeld refutou isso empiricamente com o estudo "The People's Choice" (1944), demonstrando que: (1) o público não é passivo — pessoas possuem crenças e contextos sociais que filtram as mensagens; (2) a mídia tende a reforçar opiniões existentes, não converter; (3) há exposição seletiva — pessoas buscam mensagens que confirmam suas crenças; (4) a recepção é mediada socialmente (família, amigos, grupos). Logo, os efeitos da mídia são limitados e condicionados.</p>
+    </div>
+  </div>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">04</span><span class="question-text">Explique o Two-step Flow e como o conceito de "líder de opinião" evoluiu para o influenciador digital.</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-med">Médio</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p>No Two-step Flow, a informação circula em dois níveis: primeiro da mídia para os líderes de opinião (indivíduos mais atentos e informados), e destes para seus grupos sociais. O líder de opinião não é necessariamente uma autoridade formal, mas alguém com maior interesse no tema e capital social reconhecido. Na era digital, esse conceito foi atualizado: o influenciador digital é a versão tecnológica do líder de opinião, pois atua como mediador legitimador entre marcas e comunidades. Além disso, o fluxo deixou de ser "dois níveis" e tornou-se multinível (multi-step flow), onde qualquer pessoa com capital simbólico — ou visibilidade algorítmica — pode exercer essa liderança.</p>
+    </div>
+  </div>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">05</span><span class="question-text">Quais são as 6 funções da linguagem de Jakobson? Dê um exemplo digital para cada uma.</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-med">Médio</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p><strong style="color:var(--text)">Emotiva (Emissor):</strong> Tom de voz da marca, valores e identidade. Ex: "Na Apple, acreditamos em pensar diferente."<br>
+      <strong style="color:var(--text)">Conativa (Receptor):</strong> CTAs e apelos diretos. Ex: "Clique no link da bio" ou "Compre agora".<br>
+      <strong style="color:var(--text)">Poética (Mensagem):</strong> Estética, slogan, design. Ex: A identidade visual de um post no Instagram.<br>
+      <strong style="color:var(--text)">Referencial (Contexto):</strong> Informação objetiva. Ex: "Produto com 50% de desconto por 24h".<br>
+      <strong style="color:var(--text)">Fática (Canal):</strong> Manter o canal aberto. Ex: Notificações push, stories diários, DMs de marcas.<br>
+      <strong style="color:var(--text)">Metalinguística (Código):</strong> Fala sobre a linguagem. Ex: Glossário de termos, legenda explicando um meme.</p>
+    </div>
+  </div>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">06</span><span class="question-text">Como a IA pode ser considerada um "quinto poder"? Quais os perigos do seu poder epistêmico?</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-hard">Difícil</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p>O "quarto poder" é a imprensa — poder editorial, visível e fiscalizável. A IA emerge como possível "quinto poder" porque não apenas narra, mas define o que é percebido como verdade (poder epistêmico), operando de forma invisível através de algoritmos. Seus perigos: (1) mediação invisível — seleciona o que cada indivíduo vê sem transparência; (2) radicalização das bolhas informacionais — automatiza a exposição seletiva de Lazarsfeld; (3) desinformação sintética — deepfakes tornam indistinguível o real do artificial; (4) deslocamento do centro decisório — o poder passa de narrativo para infraestrutural; (5) erosão da vigilância pública — sem a transparência editorial do jornalismo. O risco fundamental é a população tornar-se refém de sistemas matemáticos que moldam a percepção coletiva em silêncio.</p>
+    </div>
+  </div>
+
+  <div class="question-item" onclick="toggleQuestion(this)">
+    <div class="question-header">
+      <div><span class="question-num">07</span><span class="question-text">Como Lasswell e Lazarsfeld moldaram a publicidade moderna? Cite 3 práticas contemporâneas.</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><span class="difficulty diff-hard">Difícil</span><span class="question-arrow">▼</span></div>
+    </div>
+    <div class="question-answer">
+      <p><strong style="color:var(--text)">Lasswell:</strong> estruturou o briefing publicitário (as 5 perguntas), transformou comunicação em instrumento mensurável de gestão social.<br>
+      <strong style="color:var(--text)">Lazarsfeld:</strong> demonstrou que publicidade não opera no vácuo, mas em redes sociais complexas.<br><br>
+      <strong style="color:var(--text)">3 práticas contemporâneas:</strong><br>
+      (1) Marketing de Influência — diretamente derivado do Two-step Flow: marcas pagam influenciadores para exercer a mediação legitimadora que Lazarsfeld descreveu;<br>
+      (2) Analytics e Big Data — herança do positivismo/empirismo da Communication Research: obsessão por testes A/B, CTR, taxa de conversão;<br>
+      (3) Microsegmentação — reconhece que diferentes comunidades interpretam mensagens de formas distintas (Efeitos Limitados).</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: FLASHCARDS -->
+<div id="tab-flashcards" class="tab-content">
+  <span class="section-lbl">Flashcards</span>
+  <h2 class="section-title">Memorize os <em>conceitos.</em></h2>
+  <div class="gold-rule"></div>
+  <p style="font-size:0.72rem; color:var(--muted); margin-bottom:1.5rem;">Clique em cada card para revelar a resposta.</p>
+
+  <div class="fc-grid">
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Communication Research</div>
+        <div class="fc-question">Qual a pergunta central que originou toda a Communication Research?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">"Qual é o verdadeiro poder da mídia sobre as pessoas?" — Surgiu no contexto das Grandes Guerras, com o rádio e cinema atingindo milhões simultaneamente.</div>
+        <div class="fc-hint">Contexto: 1920–1940, EUA</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Lasswell</div>
+        <div class="fc-question">Quais são as 5 perguntas do modelo de Lasswell?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">Quem? → Diz o quê? → Por qual meio? → A quem? → Com que efeito? (Emissor → Mensagem → Canal → Receptor → Impacto)</div>
+        <div class="fc-hint">Base de todo briefing publicitário</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Lazarsfeld</div>
+        <div class="fc-question">O que prova a Teoria dos Efeitos Limitados?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">Que a mídia não "hipnotiza" as massas. Seus efeitos são limitados e condicionados por crenças prévias, contextos sociais e exposição seletiva. A mídia reforça — não converte.</div>
+        <div class="fc-hint">Refuta a Teoria Hipodérmica</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Lazarsfeld</div>
+        <div class="fc-question">Como funciona o Two-step Flow (Fluxo em dois níveis)?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">1º nível: Mídia atinge os Líderes de Opinião (mais atentos e informados). 2º nível: Líderes filtram e retransmitem para seus grupos sociais. A influência é indireta e mediada.</div>
+        <div class="fc-hint">Fundamento do marketing de influência</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Lazarsfeld</div>
+        <div class="fc-question">O que é Exposição Seletiva?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">A tendência das pessoas de buscarem mensagens que confirmam suas crenças prévias e evitarem as que as contrariam. Antecipou a lógica das bolhas algorítmicas atuais.</div>
+        <div class="fc-hint">→ Bolhas informacionais digitais</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Jakobson</div>
+        <div class="fc-question">Qual função da linguagem está ligada aos CTAs ("Compre agora")?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">Função Conativa — focada no receptor. Direciona o destinatário para uma ação imediata. É a função que estrutura diretamente as conversões na publicidade digital.</div>
+        <div class="fc-hint">Conativa = receptor = ação</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Jakobson</div>
+        <div class="fc-question">Qual função da linguagem explica o uso de notificações push e stories diários?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">Função Fática — focada no canal. Seu objetivo é manter o canal de comunicação aberto entre marca e seguidor. Essencial para manter o algoritmo "aquecido".</div>
+        <div class="fc-hint">Fática = canal = manter conexão</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Era Digital</div>
+        <div class="fc-question">Qual a diferença entre o Quarto e o Quinto Poder?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">4º Poder (imprensa): poder editorial, visível, fiscalizável, molda opinião através de narrativas. 5º Poder (IA/algoritmos): poder infraestrutural e epistêmico, invisível, define o que é percebido como verdade.</div>
+        <div class="fc-hint">Editorial vs. Epistêmico</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Epistemologia</div>
+        <div class="fc-question">Qual a diferença entre Positivismo e Empirismo?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">Positivismo (Auguste Comte, séc. XIX): busca pelo progresso através da ordem e rigor, fenômenos devem ser medidos e quantificados. Empirismo (Locke, Hume, séc. XVII): todo conhecimento vem da experiência sensível e observação — não da "razão pura".</div>
+        <div class="fc-hint">Ambos sustentam a pesquisa clássica</div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="flipCard(this)">
+      <div class="fc-front">
+        <div class="fc-category">Síntese</div>
+        <div class="fc-question">Qual a divisão de papéis entre Lasswell, Lazarsfeld e Jakobson na publicidade?</div>
+        <div class="fc-flip-hint">Clique para resposta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-category">Resposta</div>
+        <div class="fc-answer">Lasswell: planejamento estratégico (briefing, canais, efeitos). Lazarsfeld: compreensão do público e mediação social (quem influencia quem). Jakobson: construção linguística e estética da peça (qual função a mensagem ativa).</div>
+        <div class="fc-hint">Estratégia + Audiência + Mensagem</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    if (btn) btn.classList.add('active');
+    else {
+      const btns = document.querySelectorAll('.tab-btn');
+      const names = ['resumo','teoricos','conceitos','questoes','flashcards'];
+      const idx = names.indexOf(name);
+      if (idx >= 0) btns[idx].classList.add('active');
+    }
+  }
+
+  function toggleQuestion(el) {
+    el.classList.toggle('open');
+  }
+
+  function flipCard(el) {
+    el.classList.toggle('flipped');
+  }
+</script>
+</body>
+</html>
